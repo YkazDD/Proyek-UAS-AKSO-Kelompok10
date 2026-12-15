@@ -1,0 +1,41 @@
+{
+  "waktu": "2026-12-09T17:33:13",
+  "sidik": "57c92bae5ba4",
+  "hipotesis": {
+    "W1-V2": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.5,
+      "alasan": "Pada tugas I/O-bound, saat satu thread menunggu respons jaringan dari server, Python melepaskan GIL dan OS menjadwalkan thread lain sehingga 4 unduhan berjalan bersamaan."
+    },
+    "W1-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.2,
+      "alasan": "Keempat process mengunduh file secara paralel tanpa terhalang GIL, namun speedup sedikit lebih rendah dari threading karena adanya overhead pembuatan process baru dan komunikasi antar-proses (IPC)."
+    },
+    "W1-V4": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.7,
+      "alasan": "Event loop asyncio menangani hingga 4 permintaan HTTP secara non-blocking dalam satu thread, sehingga waktu tunggu I/O saling tumpang tindih dengan overhead context switch OS yang minimal."
+    },
+    "W2-V2": {
+      "prediksi": "sama",
+      "speedup_4_worker": 0.95,
+      "alasan": "Karena pengolahan gambar memakai loop Python murni (CPU-bound), GIL membatasi eksekusi bytecode hanya pada satu thread dalam satu waktu, ditambah sedikit overhead perebutan GIL dan context switch."
+    },
+    "W2-V3": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.3,
+      "alasan": "Setiap process worker memiliki interpreter Python dan GIL masing-masing, sehingga pengolahan gambar benar-benar dieksekusi paralel di beberapa core CPU secara bersamaan."
+    },
+    "W2-V4a": {
+      "prediksi": "sama",
+      "speedup_4_worker": 0.98,
+      "alasan": "Coroutine biasa berjalan di satu thread dan satu core CPU tanpa operasi I/O non-blocking yang menyerahkan kendali (yield), sehingga pengolahan gambar tetap berjalan berurutan seperti sekuensial."
+    },
+    "W2-V4b": {
+      "prediksi": "lebih cepat",
+      "speedup_4_worker": 3.1,
+      "alasan": "Metode run_in_executor memindahkan beban CPU-bound dari event loop ke ProcessPoolExecutor sehingga bisa berjalan paralel lintas core seperti V3, dengan sedikit tambahan overhead koordinasi event loop."
+    }
+  }
+}

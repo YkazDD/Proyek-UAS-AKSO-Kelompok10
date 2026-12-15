@@ -1,0 +1,53 @@
+{
+  "kelompok": 10,
+  "anggota": [
+    [
+      "Abdurrohman Dzaky Robbani",
+      "26031554089"
+    ],
+    [
+      "Agatha Kristinawati Himawan",
+      "26031554127"
+    ],
+    [
+      "Fahri Musyafa",
+      "26031554180"
+    ]
+  ],
+  "konfig": {
+    "seed": 10257,
+    "n_file": 300,
+    "delay_ms": [
+      50,
+      150
+    ],
+    "ukuran_kb": [
+      20,
+      100
+    ],
+    "n_gambar": 250,
+    "sisi_gambar": 96,
+    "ambang": 128,
+    "worker": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "ulangan": 5,
+    "metode_start": "spawn",
+    "mode_uji_cepat": true
+  },
+  "konfig_id": "f2fa1304",
+  "spek": {
+    "python": "3.14.4",
+    "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "cpu_logis": 8,
+    "cpu_fisik": 4,
+    "ram_gb": 3.9,
+    "gil_aktif": true
+  }
+}
